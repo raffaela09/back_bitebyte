@@ -1,3 +1,9 @@
+import bcrypt
+if not hasattr(bcrypt, "__about__"):
+    class About:
+        __version__ = bcrypt.__version__
+    bcrypt.__about__ = About
+
 from fastapi import FastAPI
 from passlib.context import CryptContext
 from dotenv import load_dotenv
